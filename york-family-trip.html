@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>York Family Trip — Spring 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --parchment: #ede5d0;
+    --ink: #1a1208;
+    --stone: #6b5e4a;
+    --gold: #c4922a;
+    --gold-light: #e8b84b;
+    --rust: #a63d2f;
+    --sage: #4a6741;
+    --sky: #3a6b8a;
+    --free-green: #2d6a3f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(196,146,42,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 20%, rgba(58,107,138,0.12) 0%, transparent 50%);
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 90px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.55);
+    position: relative;
+    margin-bottom: 40px;
+  }
+  .hero-pills {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .pill {
+    background: rgba(245,240,232,0.08);
+    border: 1px solid rgba(245,240,232,0.2);
+    color: var(--cream);
+    padding: 8px 20px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border-radius: 100px;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* GETTING THERE */
+  .travel-bar {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+  .travel-bar strong { font-weight: 500; font-size: 15px; }
+  .travel-bar .route {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .travel-bar a {
+    background: var(--ink);
+    color: var(--gold-light);
+    padding: 9px 22px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+  .travel-bar a:hover { opacity: 0.8; }
+
+  /* ACCOMMODATION */
+  .stay-section {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 60px 40px;
+    text-align: center;
+  }
+  .stay-section .label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+  .stay-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .stay-section p {
+    max-width: 560px;
+    margin: 0 auto 28px;
+    color: rgba(245,240,232,0.7);
+    font-size: 15px;
+  }
+  .stay-meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .stay-stat { text-align: center; }
+  .stay-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold-light);
+    display: block;
+  }
+  .stay-stat .desc { font-size: 12px; color: rgba(245,240,232,0.5); text-transform: uppercase; letter-spacing: 1px; }
+  .btn-book {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 14px 36px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+    margin: 6px;
+  }
+  .btn-book:hover { background: var(--gold-light); }
+  .btn-outline {
+    display: inline-block;
+    border: 1px solid rgba(245,240,232,0.3);
+    color: var(--cream);
+    padding: 13px 36px;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: border-color 0.2s;
+    margin: 6px;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  /* DAYS */
+  .days-section { padding: 72px 0; }
+
+  .day-block { margin-bottom: 64px; }
+  .day-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--parchment);
+  }
+  .day-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--parchment);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .day-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .day-info p { font-size: 14px; color: var(--stone); margin-top: 4px; }
+
+  /* STOP CARDS */
+  .stops { display: flex; flex-direction: column; gap: 16px; }
+  .stop {
+    background: #fff;
+    border: 1px solid var(--parchment);
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 20px;
+    align-items: start;
+    transition: box-shadow 0.2s;
+  }
+  .stop:hover { box-shadow: 0 4px 20px rgba(26,18,8,0.08); }
+  .stop-time {
+    text-align: center;
+    padding-top: 2px;
+  }
+  .stop-time .time {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .stop-time .ampm { font-size: 11px; color: var(--stone); letter-spacing: 1px; }
+  .stop-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .stop-content p { font-size: 14px; color: var(--stone); line-height: 1.6; }
+  .stop-badges { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+  .badge-free { background: #e8f5ec; color: var(--free-green); }
+  .badge-paid { background: #fdf3e3; color: var(--rust); }
+  .badge-food { background: #e8f0f8; color: var(--sky); }
+  .badge-stay { background: #f0e8f5; color: #6a3a8a; }
+  .stop-action { padding-top: 4px; }
+  .btn-sm {
+    display: inline-block;
+    padding: 8px 16px;
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .btn-sm-gold { background: var(--gold); color: var(--ink); }
+  .btn-sm-gold:hover { background: var(--gold-light); }
+  .btn-sm-ghost { border: 1px solid var(--parchment); color: var(--stone); }
+  .btn-sm-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* BUDGET */
+  .budget-section {
+    background: var(--parchment);
+    padding: 64px 40px;
+  }
+  .budget-inner { max-width: 700px; margin: 0 auto; }
+  .budget-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .budget-inner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px; font-weight: 700; margin-bottom: 32px;
+  }
+  .budget-table { width: 100%; border-collapse: collapse; }
+  .budget-table tr { border-bottom: 1px solid rgba(107,94,74,0.2); }
+  .budget-table tr:last-child { border-bottom: none; }
+  .budget-table td { padding: 14px 0; font-size: 14px; }
+  .budget-table td:last-child { text-align: right; font-weight: 500; font-family: 'Playfair Display', serif; }
+  .budget-table .total-row td {
+    font-size: 16px; font-weight: 500; padding-top: 20px;
+    border-top: 2px solid var(--gold); color: var(--ink);
+  }
+  .budget-table .total-row td:last-child {
+    font-size: 22px; color: var(--gold);
+  }
+  .free-tag {
+    background: #e8f5ec; color: var(--free-green);
+    font-size: 11px; padding: 2px 8px; border-radius: 100px; font-weight: 500;
+  }
+
+  /* TIPS */
+  .tips-section { padding: 64px 40px; }
+  .tips-inner { max-width: 700px; margin: 0 auto; }
+  .tips-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .tips-inner h2 { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; margin-bottom: 28px; }
+  .tip-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .tip-list li {
+    padding-left: 28px;
+    position: relative;
+    font-size: 15px;
+    color: var(--stone);
+    line-height: 1.6;
+  }
+  .tip-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .tip-list a { color: var(--sky); text-decoration: none; border-bottom: 1px solid rgba(58,107,138,0.3); }
+  .tip-list a:hover { border-color: var(--sky); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.4);
+    text-align: center;
+    padding: 32px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  footer a { color: var(--gold-light); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero { padding: 60px 24px 48px; }
+    .travel-bar { padding: 20px 24px; }
+    .stay-section { padding: 48px 24px; }
+    .days-section { padding: 48px 0; }
+    .budget-section, .tips-section { padding: 48px 24px; }
+    .stop {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .stop-time { display: flex; gap: 8px; align-items: baseline; }
+    .stop-action { display: none; }
+    .day-num { font-size: 52px; }
+  }
+
+  /* Animate in */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUp 0.7s ease both; }
+  .hero-badge { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.25s; }
+  .hero-sub { animation-delay: 0.35s; }
+  .hero-pills { animation-delay: 0.45s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Family Day Trip · Spring 2025</div>
+  <h1>Historic <em>York</em></h1>
+  <p class="hero-sub">London Kings Cross &rarr; York &nbsp;·&nbsp; 2 Nights &nbsp;·&nbsp; Family of 3</p>
+  <div class="hero-pills">
+    <span class="pill">🏰 History &amp; Heritage</span>
+    <span class="pill">🏛️ Free Museums</span>
+    <span class="pill">🌿 City Walls Walk</span>
+    <span class="pill">🚂 By Train</span>
+    <span class="pill">💰 Budget Friendly</span>
+  </div>
+</div>
+
+<!-- TRAVEL BAR -->
+<div class="travel-bar">
+  <span class="route">London Kings Cross → York</span>
+  <strong>~2 hours &nbsp;·&nbsp; From ~£25/adult advance</strong>
+  <a href="https://www.lner.co.uk/plan-my-journey/from/london-kings-cross/to/york/" target="_blank">🚂 Book on LNER</a>
+  <a href="https://www.thetrainline.com/train-times/london-kings-cross-to-york" target="_blank">Compare on Trainline</a>
+</div>
+
+<!-- ACCOMMODATION -->
+<div class="stay-section">
+  <p class="label">Where to Sleep</p>
+  <h2>Astor York Hostel</h2>
+  <p>A beautiful Victorian building with private family rooms, an in-house bar, communal kitchen, and friendly staff. Breakfast from just £3.50. Rated 4.5★ with 470+ reviews — 15 mins walk from the station.</p>
+  <div class="stay-meta">
+    <div class="stay-stat"><span class="num">4.5★</span><span class="desc">Guest Rating</span></div>
+    <div class="stay-stat"><span class="num">~£40</span><span class="desc">Per Night</span></div>
+    <div class="stay-stat"><span class="num">£3.50</span><span class="desc">Breakfast</span></div>
+    <div class="stay-stat"><span class="num">15 min</span><span class="desc">Walk to Centre</span></div>
+  </div>
+  <a href="https://astorhostels.com/hostels/york/" target="_blank" class="btn-book">Book at Astor York</a>
+  <a href="https://www.hostelworld.com/st/hostels/p/6533/astor-york/" target="_blank" class="btn-outline">Search on Hostelworld</a>
+  <a href="https://www.booking.com/hotel/gb/astor-york-hostel.html" target="_blank" class="btn-outline">Check Booking.com</a>
+</div>
+
+<!-- ITINERARY -->
+<div class="days-section">
+  <div class="container">
+
+    <!-- DAY 1 -->
+    <div class="day-block">
+      <div class="day-header">
+        <div class="day-num">01</div>
+        <div class="day-info">
+          <h2>Arrive &amp; Explore</h2>
+          <p>Free museums, medieval walls, and a magical street market</p>
+        </div>
+      </div>
+      <div class="stops">
+
+        <div class="stop">
+          <div class="stop-time"><span class="time">11:00</span><span class="ampm">AM</span></div>
+          <div class="stop-content">
+            <h3>Arrive at York Railway Station</h3>
+            <p>Direct from London Kings Cross. Book in advance for the cheapest fares — kids under 5 travel free, 5–15 at half price.</p>
+            <div class="stop-badges"><span class="badge badge-free">Travel Hub</span></div>
+          </div>
+          <div class="stop-action"><a href="https://www.lner.co.uk/plan-my-journey/from/london-kings-cross/to/york/" target="_blank" class="btn-sm btn-sm-gold">Book Train</a></div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-time"><span class="time">11:30</span><span class="ampm">AM</span></div>
+          <div class="stop-content">
+            <h3>Check In — Astor York Hostel</h3>
+            <p>Drop your bags at this cosy Victorian hostel. 15 min walk from the station through the city walls.</p>
+            <div class="stop-badges"><span class="badge badge-stay">Accommodation</span></div>
+          </div>
+          <div class="stop-action"><a href="https://astorhostels.com/hostels/york/" target="_blank" class="btn-sm btn-sm-gold">Book Stay</a></div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-time"><span class="time">12:30</span><span class="ampm">PM</span></div>
+          <div class="stop-content">
+            <h3>National Railway Museum</h3>
+            <p>World-class museum with iconic steam locomotives, Royal carriages, and the interactive Wonderlab. Kids absolutely love it — allow 2–3 hours. One of the best free attractions in England.</p>
+            <div class="stop-badges"><span class="badge badge-free">FREE Entry</span><span class="badge badge-paid">Wonderlab: £8</span></div>
+          </div>
+          <div class="stop-action"><a href="https://www.railwaymuseum.org.uk/" target="_blank" class="btn-sm btn-sm-ghost">Visit Website</a></div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-time"><span class="time">3:30</span><span class="ampm">PM</span></div>
+          <div class="stop-content">
+            <h3>York City Walls Walk</h3>
+            <p>England's longest medieval walls — a FREE 2-mile elevated walk around the city. Beautiful in spring with blossom below. Best views near the station looking toward the Minster.</p>
+            <div class="stop-badges"><span class="badge badge-free">FREE</span></div>
+          </div>
+          <div class="stop-action"><a href="https://www.york.gov.uk/CityWalls" target="_blank" class="btn-sm btn-sm-ghost">Info</a></div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-time"><span class="time">5:30</span><span class="ampm">PM</span></div>
+          <div class="stop-content">
+            <h3>The Shambles &amp; Market</h3>
+            <p>One of Europe's best-preserved medieval streets — often said to have inspired Diagon Alley. Free to wander. Pick up cheap street food from the Shambles Market for dinner.</p>
+            <div class="stop-badges"><span class="badge badge-free">FREE</span><span class="badge badge-food">Street Food</span></div>
+          </div>
+          <div class="stop-action"><a href="https://www.shambles.net/" target="_blank" class="btn-sm btn-sm-ghost">Explore</a></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-block">
+      <div class="day-header">
+        <div class="day-num">02</div>
+        <div class="day-info">
+          <h2>History &amp; Culture</h2>
+          <p>The Minster, Vikings, dinosaurs, and a picnic among abbey ruins</p>
+        </div>
+      </div>
+      <div class="stops">
+
+        <div class="stop">
+          <div class="stop-time"><span class="time">9:30</span><span class="ampm">AM</span></div>
+          <div class="stop-content">
+            <h3>York Minster</h3>
+            <p>One of Europe's greatest Gothic cathedrals. The exterior is breathtaking and completely free. Entry inside is ~£14 adult / £6 child — highly recommended for the extraordinary stained glass.</p>
+            <div class="stop-badges"><span class="badge badge-free">Exterior FREE</span><span class="badge badge-paid">Inside: £14 adult / £6 child</span></div>
+          </div>
+          <div class="stop-action"><a href="https://yorkminster.org/" target="_blank" class="btn-sm btn-sm-gold">Book Tickets</a></div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-time"><span class="time">11:00</span><span class="ampm">AM</span></div>
+          <div class="stop-content">
+            <h3>Yorkshire Museum</h3>
+            <p>Romans, Vikings, and dinosaur fossils — brilliant for kids. Entry includes a year of free return visits! Set in beautiful Museum Gardens with the ruins of St Mary's Abbey.</p>
+            <div class="stop-badges"><span class="badge badge-paid">~£8 adult · Under 5s FREE</span></div>
+          </div>
+          <div class="stop-action"><a href="https://www.yorkshiremuseum.org.uk/" target="_blank" class="btn-sm btn-sm-gold">Book Tickets</a></div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-time"><span class="time">1:00</span><span class="ampm">PM</span></div>
+          <div class="stop-content">
+            <h3>Picnic in Museum Gardens</h3>
+            <p>Grab supplies from a nearby supermarket and eat among the dramatic ruins of St Mary's Abbey. One of York's most atmospheric free spots — perfect for spring sunshine.</p>
+            <div class="stop-badges"><span class="badge badge-free">FREE</span><span class="badge badge-food">Bring a Picnic</span></div>
+          </div>
+          <div class="stop-action"></div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-time"><span class="time">2:00</span><span class="ampm">PM</span></div>
+          <div class="stop-content">
+            <h3>Shambles Market &amp; Medieval Lanes</h3>
+            <p>Spend the afternoon exploring the narrow medieval streets around the Shambles. Browse independent shops, cheap street food stalls, and local crafts.</p>
+            <div class="stop-badges"><span class="badge badge-free">FREE</span><span class="badge badge-food">Street Food</span></div>
+          </div>
+          <div class="stop-action"><a href="https://www.visityork.org/explore/shambles-market" target="_blank" class="btn-sm btn-sm-ghost">Info</a></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day-block">
+      <div class="day-header">
+        <div class="day-num">03</div>
+        <div class="day-info">
+          <h2>Morning Stroll &amp; Home</h2>
+          <p>Golden hour on the walls, then back to London</p>
+        </div>
+      </div>
+      <div class="stops">
+
+        <div class="stop">
+          <div class="stop-time"><span class="time">9:00</span><span class="ampm">AM</span></div>
+          <div class="stop-content">
+            <h3>City Walls — Bootham Bar Section</h3>
+            <p>Catch the morning spring light on the best stretch of the walls, right next to the Minster. The most photogenic spot in York. Completely free.</p>
+            <div class="stop-badges"><span class="badge badge-free">FREE</span></div>
+          </div>
+          <div class="stop-action"></div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-time"><span class="time">11:00</span><span class="ampm">AM</span></div>
+          <div class="stop-content">
+            <h3>Depart York — Back to London</h3>
+            <p>Regular direct trains to Kings Cross. Book return in advance for best prices.</p>
+            <div class="stop-badges"></div>
+          </div>
+          <div class="stop-action"><a href="https://www.lner.co.uk/plan-my-journey/from/york/to/london-kings-cross/" target="_blank" class="btn-sm btn-sm-gold">Book Return</a></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BUDGET -->
+<div class="budget-section">
+  <div class="budget-inner">
+    <p class="budget-label">Rough Estimate</p>
+    <h2>Budget Breakdown</h2>
+    <table class="budget-table">
+      <tr>
+        <td>🚂 Train — London ↔ York (2 adults + 1 child)</td>
+        <td>~£80–120 return</td>
+      </tr>
+      <tr>
+        <td>🏨 Astor York Hostel — 2 nights (private family room)</td>
+        <td>~£80–100</td>
+      </tr>
+      <tr>
+        <td>🚂 National Railway Museum</td>
+        <td><span class="free-tag">FREE</span></td>
+      </tr>
+      <tr>
+        <td>🏰 York City Walls &amp; Shambles</td>
+        <td><span class="free-tag">FREE</span></td>
+      </tr>
+      <tr>
+        <td>⛪ York Minster (interior, optional)</td>
+        <td>~£34</td>
+      </tr>
+      <tr>
+        <td>🦕 Yorkshire Museum (2 adults + 1 child)</td>
+        <td>~£20</td>
+      </tr>
+      <tr>
+        <td>🥪 Food — picnics + street food (3 days)</td>
+        <td>~£40–60</td>
+      </tr>
+      <tr class="total-row">
+        <td><strong>Total Estimate (family of 3)</strong></td>
+        <td>£254–334</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="tips-section">
+  <div class="tips-inner">
+    <p class="tips-label">Insider Advice</p>
+    <h2>Money-Saving Tips</h2>
+    <ul class="tip-list">
+      <li>Book LNER train tickets 6–12 weeks ahead — advance fares can be under £25 each way per adult. Use the <a href="https://www.lner.co.uk" target="_blank">LNER website</a> or <a href="https://www.thetrainline.com" target="_blank">Trainline</a> to compare.</li>
+      <li>Kids under 5 travel FREE on trains; ages 5–15 pay half price. A family railcard (£30/year) saves 33% on adult fares and 60% on child fares — great if you travel regularly.</li>
+      <li>Pack a picnic for lunches — the Museum Gardens (beside the Yorkshire Museum ruins) is a magical free spot to eat.</li>
+      <li>The Yorkshire Museum entry fee includes unlimited return visits for a whole year — worth buying even if you only visit once.</li>
+      <li>York is extremely compact. You won't need buses or taxis once you arrive — everything is within easy walking distance.</li>
+      <li>Arrive at the Shambles early morning (before 10am) for the best photos without the crowds.</li>
+      <li>Check <a href="https://www.visityork.org/events" target="_blank">Visit York's events page</a> for free spring festivals and open days happening during your visit.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>York Family Trip Guide &nbsp;·&nbsp; Spring 2025 &nbsp;·&nbsp; Planned with ❤️ &nbsp;·&nbsp;
+  <a href="https://www.visityork.org" target="_blank">visityork.org</a> for more inspiration</p>
+</footer>
+
+</body>
+</html>
